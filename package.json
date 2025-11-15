@@ -1,0 +1,61 @@
+{
+  "name": "dev-only-copilot-opener",
+  "displayName": "Copilot Chat Dev-Only Opener",
+  "description": "פותח את צ׳אט Copilot עם טקסט פתיחה קבוע (Guard Prompt).",
+  "publisher": "Malka Kibelevich",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:devOnlyCopilot.openChat"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devOnlyCopilot.openChat",
+        "title": "Copilot Chat: Dev-Only Prefilled"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "devOnlyCopilot.openChat",
+        "key": "ctrl+shift+;",
+        "mac": "cmd+shift+;",
+        "when": "editorTextFocus || chatViewActive"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Dev-Only Copilot Opener",
+      "properties": {
+        "devOnlyCopilot.preface": {
+          "type": "string",
+          "default": "בצ'אט זה ענה אך ורק על נושאים הקשורים לפיתוח תוכנה (קוד, כלים, DevOps, בדיקות, ארכיטקטורה). אם השאלה אינה קשורה לכך, השב: 'אני עונה רק על נושאי פיתוח'.",
+          "description": "טקסט פתיחה שיודבק בתחילת כל שיחה."
+        },
+        "devOnlyCopilot.appendSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "אם יש טקסט מסומן בעורך, לצרף אותו לשאלה כהקשר."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^18.19.0",
+    "typescript": "^5.6.0",
+    "vsce": "^2.15.0"
+  }
+}
